@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+asyncpg
+aiohttp
+python-dotenv
+pydantic
+pydantic-settings
+websockets
+python-multipart
+alembic
+psycopg2-binary
+httpx
+APScheduler
