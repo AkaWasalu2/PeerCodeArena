@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-arena-bg text-arena-text;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-arena-surface;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-arena-dim rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-arena-purple;
+  }
+}
+
+@layer components {
+  .arena-card {
+    @apply bg-arena-card border border-arena-border rounded-xl;
+  }
+  
+  .arena-btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  
+  .arena-btn-primary {
+    @apply arena-btn bg-arena-purple hover:bg-arena-purple-light text-white;
+  }
+  
+  .arena-btn-secondary {
+    @apply arena-btn border border-arena-border hover:border-arena-purple 
+           text-arena-muted hover:text-arena-text bg-arena-surface;
+  }
+  
+  .arena-btn-ghost {
+    @apply arena-btn text-arena-muted hover:text-arena-text hover:bg-arena-surface;
+  }
+  
+  .arena-input {
+    @apply w-full bg-arena-surface border border-arena-border rounded-lg px-4 py-3 
+           text-arena-text placeholder-arena-muted font-mono text-sm
+           focus:outline-none focus:border-arena-purple focus:ring-1 focus:ring-arena-purple
+           transition-all duration-200;
+  }
+  
+  .arena-label {
+    @apply text-xs font-mono uppercase tracking-wider text-arena-muted mb-2 block;
+  }
+  
+  .rank-badge {
+    @apply px-2 py-0.5 rounded text-xs font-mono font-medium;
+  }
+  
+  .solved-cell {
+    @apply w-8 h-8 rounded flex items-center justify-center text-sm font-mono font-bold;
+  }
+  
+  .grid-bg {
+    background-image: linear-gradient(rgba(124, 58, 237, 0.05) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(124, 58, 237, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
+
+/* Glowing purple border animation */
+@keyframes borderGlow {
+  0%, 100% { border-color: rgba(124, 58, 237, 0.3); }
+  50% { border-color: rgba(168, 85, 247, 0.7); }
+}
+
+.glow-border {
+  animation: borderGlow 2s ease-in-out infinite;
+}
+
+/* Terminal cursor blink */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.cursor-blink::after {
+  content: '_';
+  animation: blink 1s step-end infinite;
+  color: #7c3aed;
+}
+
+/* Rank colors */
+.rank-newbie { color: #808080; }
+.rank-pupil { color: #008000; }
+.rank-specialist { color: #03a89e; }
+.rank-expert { color: #0000ff; }
+.rank-candidate-master { color: #aa00aa; }
+.rank-master { color: #ff8c00; }
+.rank-international-master { color: #ff8c00; }
+.rank-grandmaster { color: #ff0000; }
+.rank-international-grandmaster { color: #ff0000; }
+.rank-legendary-grandmaster { color: #ff0000; }
