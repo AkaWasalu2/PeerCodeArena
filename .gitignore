@@ -20,7 +20,7 @@ build/
 dist/
 
 backend/.env
-backend/.env.*
+
 
 *.log
 *.pid
